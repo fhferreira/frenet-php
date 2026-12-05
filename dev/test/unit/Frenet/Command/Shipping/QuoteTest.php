@@ -13,10 +13,7 @@ use Frenet\Command\Shipping\QuoteInterface;
  */
 class QuoteTest extends TestCase
 {
-    
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function toArray()
     {
         /** @var QuoteInterface $object */

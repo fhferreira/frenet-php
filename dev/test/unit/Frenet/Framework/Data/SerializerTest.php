@@ -13,9 +13,7 @@ use FrenetTest\TestCase;
  */
 class SerializerTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function serializeUnserialize()
     {
         /** @var SerializerInterface $serializer */

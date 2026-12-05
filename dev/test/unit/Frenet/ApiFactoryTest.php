@@ -10,9 +10,7 @@ namespace FrenetTest;
  */
 class ApiFactoryTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function buildApi()
     {
         $token = 'someToken';

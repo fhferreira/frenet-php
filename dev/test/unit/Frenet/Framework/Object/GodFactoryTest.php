@@ -18,27 +18,23 @@ class GodFactoryTest extends TestCase
      */
     private $object;
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->object = $this->createObject(\Frenet\Framework\Object\GodFactory::class);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function assertCreateObject()
     {
         $this->assertInstanceOf(
-            \TiagoSampaio\DataObject::class,
-            $this->object->createObject(\TiagoSampaio\DataObject::class)
+            \Frenet\Framework\Data\DataObject::class,
+            $this->object->createObject(\Frenet\Framework\Data\DataObject::class)
         );
         
         $this->assertFalse($this->object->createObject(''));
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function makeThrowException()
     {
         $exception = new \Exception('Test Exception');
@@ -50,6 +46,6 @@ class GodFactoryTest extends TestCase
             'objectManager' => $objectManager
         ]);
         
-        $this->assertFalse($this->object->createObject(\TiagoSampaio\DataObjectInterface::class));
+        $this->assertFalse($this->object->createObject(\Frenet\Framework\Data\DataObjectInterface::class));
     }
 }

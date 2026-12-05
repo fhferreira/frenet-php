@@ -8,15 +8,12 @@ use FrenetTest\TestCase;
 use Frenet\Command\Tracking\TrackingInfoInterface;
 
 /**
- * Class QuoteTest
+ * Class TrackingInfoTest
  * @package FrenetTest\Command\Shipping
  */
-class QuoteTest extends TestCase
+class TrackingInfoTest extends TestCase
 {
-    
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function toArray()
     {
         /** @var TrackingInfoInterface $object */

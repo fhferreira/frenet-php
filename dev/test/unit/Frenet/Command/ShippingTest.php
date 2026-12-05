@@ -17,22 +17,18 @@ class ShippingTest extends TestCase
      */
     private $object;
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->object = $this->createObject(\Frenet\Command\ShippingInterface::class);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function info()
     {
         $this->assertInstanceOf(\Frenet\Command\Shipping\InfoInterface::class, $this->object->info());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function quote()
     {
         $this->assertInstanceOf(\Frenet\Command\Shipping\QuoteInterface::class, $this->object->quote());

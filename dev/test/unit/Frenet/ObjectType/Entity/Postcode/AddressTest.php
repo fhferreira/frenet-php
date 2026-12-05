@@ -26,56 +26,44 @@ class AddressTest extends \FrenetTest\TestCase
         "Message" => "ok",
     ];
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->object = $this->createObject(\Frenet\ObjectType\Entity\Postcode\AddressInterface::class, [
             'data' => $this->data
         ]);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getPostcode()
     {
         $this->assertEquals("06395-010", $this->object->getPostcode());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getRegion()
     {
         $this->assertEquals("SP", $this->object->getRegion());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getCity()
     {
         $this->assertEquals("Carapicuíba", $this->object->getCity());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getDistrict()
     {
         $this->assertEquals("Cidade Ariston Estela Azevedo", $this->object->getDistrict());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getStreet()
     {
         $this->assertEquals("Avenida Marginal", $this->object->getStreet());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function exportToString()
     {
         $expected = [

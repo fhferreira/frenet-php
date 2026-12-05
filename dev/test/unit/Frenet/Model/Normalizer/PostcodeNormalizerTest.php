@@ -12,9 +12,7 @@ use FrenetTest\TestCase;
  */
 class PostcodeNormalizerTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function normalize()
     {
         /** @var \Frenet\Model\Normalizer\PostcodeNormalizer $model */

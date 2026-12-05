@@ -27,40 +27,32 @@ class ServiceTest extends TestCase
         'CarrierCode' => 'SomeCarrierCode',
     ];
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->object = $this->createObject(\Frenet\ObjectType\Entity\Shipping\Info\ServiceInterface::class, [
             'data' => $this->data
         ]);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getServiceCode()
     {
         $this->assertEquals('UPS', $this->object->getServiceCode());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getServiceDescription()
     {
         $this->assertEquals('Shipping with UPS Service.', $this->object->getServiceDescription());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getCarrier()
     {
         $this->assertEquals('SomeCarrier', $this->object->getCarrier());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getCarrierCode()
     {
         $this->assertEquals('SomeCarrierCode', $this->object->getCarrierCode());

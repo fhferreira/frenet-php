@@ -28,7 +28,7 @@ class AddressTest extends TestCase
      */
     private $response;
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->response = $this->createMock(\Frenet\Framework\Http\Response\ResponseSuccessInterface::class);
         $this->connection = $this->createMock(\Frenet\Service\ConnectionInterface::class);
@@ -37,36 +37,28 @@ class AddressTest extends TestCase
             'connection' => $this->connection,
         ]);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getPostcode()
     {
         $this->object->setPostcode('06395-010');
         $this->assertEquals('06395-010', $this->object->getPostcode());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getUrlPath()
     {
         $this->object->setPostcode('06395-010');
         $this->assertEquals('CEP/Address/06395010', $this->object->getUrlPath());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getRequestMethod()
     {
         $this->assertEquals('GET', $this->object->getRequestMethod());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function setOptionalConfig()
     {
         $config = [
@@ -79,10 +71,8 @@ class AddressTest extends TestCase
         $this->assertInstanceOf(AddressInterface::class, $this->object->setOptionalConfig($config));
         $this->assertEquals('06395-010', $this->object->getPostcode());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function toArray()
     {
         $postcode = '06395-010';
@@ -90,10 +80,8 @@ class AddressTest extends TestCase
         $this->object->setPostcode($postcode);
         $this->assertEquals(['postcode' => $postcode], $this->object->toArray());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function toJson()
     {
         $postcode = '06395-010';
@@ -101,10 +89,8 @@ class AddressTest extends TestCase
         $this->object->setPostcode($postcode);
         $this->assertEquals(json_encode(['postcode' => $postcode]), $this->object->toJson());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function execute()
     {
         $result = [

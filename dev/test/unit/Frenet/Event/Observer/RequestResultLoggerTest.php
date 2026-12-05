@@ -38,21 +38,19 @@ class RequestResultLoggerTest extends TestCase
      */
     private $loggerFactory;
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->loggerFactory = $this->createMock(\Frenet\Logger\LoggerFactory::class);
         $this->debugger      = $this->createMock(\Frenet\Config\Debugger::class);
         $this->configPool    = $this->createMock(\Frenet\ConfigPool::class);
-        $this->event         = $this->createMock(\TiagoSampaio\EventObserver\Event::class);
+        $this->event         = $this->createMock(\Frenet\Framework\Event\Event::class);
         $this->object        = $this->createObject(\Frenet\Event\Observer\RequestResultLogger::class, [
             'configPool' => $this->configPool,
             'loggerFactory' => $this->loggerFactory,
         ]);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function executeNotEnabled()
     {
         $this->debugger->method('isEnabled')->willReturn(false);
@@ -60,10 +58,8 @@ class RequestResultLoggerTest extends TestCase
         
         $this->assertNull($this->object->execute($this->event));
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function executeEnabledWrongEventName()
     {
         $this->debugger->method('isEnabled')->willReturn(true);
@@ -72,14 +68,12 @@ class RequestResultLoggerTest extends TestCase
         
         $this->assertNull($this->object->execute($this->event));
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function executeEnabledRightEventName()
     {
         $logger = $this->createMock(\Psr\Log\LoggerInterface::class);
-        $logger->method('debug')->willReturn(null);
+        $logger->expects($this->once())->method('debug');
         
         $this->loggerFactory->method('getLogger')->willReturn($logger);
         $this->debugger->method('isEnabled')->willReturn(true);

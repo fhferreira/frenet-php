@@ -34,72 +34,56 @@ class ServiceTest extends TestCase
         'Msg'                   => 'Erro: Peso excedido.',
     ];
 
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->object = $this->createObject(\Frenet\ObjectType\Entity\Shipping\Quote\ServiceInterface::class, [
             'data' => $this->data
         ]);
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getServiceCode()
     {
         $this->assertEquals('04014', $this->object->getServiceCode());
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getServiceDescription()
     {
         $this->assertEquals('Shipping using Correios company.', $this->object->getServiceDescription());
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getCarrier()
     {
         $this->assertEquals('CorreiosCarrier', $this->object->getCarrier());
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getShippingPrice()
     {
         $this->assertEquals(10.89, $this->object->getShippingPrice());
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getOriginalShippingPrice()
     {
         $this->assertEquals(17.12, $this->object->getOriginalShippingPrice());
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getDeliveryTime()
     {
         $this->assertEquals(5, $this->object->getDeliveryTime());
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getOriginalDeliveryTime()
     {
         $this->assertEquals(7, $this->object->getOriginalDeliveryTime());
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function isError()
     {
         $this->assertFalse($this->object->isError());
@@ -111,17 +95,13 @@ class ServiceTest extends TestCase
         $this->assertFalse($this->object->isError());
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getResponseTime()
     {
         $this->assertEquals(3.7865, $this->object->getResponseTime());
     }
 
-    /**
-     * @test
-     */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getMessage()
     {
         $this->assertEquals('Erro: Peso excedido.', $this->object->getMessage());

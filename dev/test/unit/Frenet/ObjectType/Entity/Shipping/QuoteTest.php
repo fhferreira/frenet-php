@@ -57,16 +57,14 @@ class QuoteTest extends TestCase
         ]
     ];
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->object = $this->createObject(\Frenet\ObjectType\Entity\Shipping\QuoteInterface::class, [
             'data' => $this->data
         ]);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getAvailableShippingServices()
     {
         $expected = [

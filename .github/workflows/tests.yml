@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  push:
+    branches: ['1.1-develop']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }} · php-di ${{ matrix.php-di }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.1', php-di: '^7.0' }
+          - { php: '8.2', php-di: '^7.0' }
+          - { php: '8.3', php-di: '^7.0' }
+          - { php: '8.4', php-di: '^7.0' }
+          # php-di 6 stays allowed for applications still on it; it is only deprecation-free before PHP 8.4
+          - { php: '8.3', php-di: '^6.0' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - name: Install
+        run: composer update --no-interaction --no-progress --no-scripts --with "php-di/php-di:${{ matrix.php-di }}" -W
+      - name: PHPUnit (fails on any deprecation, notice or warning)
+        run: vendor/bin/phpunit -c dev/test/unit/phpunit.xml.dist
+      - name: PHP_CodeSniffer (PSR-2)
+        run: vendor/bin/phpcs --standard=PSR2 --severity=1 src

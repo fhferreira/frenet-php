@@ -23,17 +23,15 @@ class ResultTest extends TestCase
      */
     private $response;
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->response = $this->createMock(\Frenet\Framework\Http\Response\ResponseInterface::class);
         $this->object = $this->createObject(\Frenet\Service\ResultInterface::class, [
             'response' => $this->response,
         ]);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getResponse()
     {
         $this->assertInstanceOf(
@@ -41,10 +39,8 @@ class ResultTest extends TestCase
             $this->object->getResponse()
         );
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function parseFalse()
     {
         $this->assertFalse(
