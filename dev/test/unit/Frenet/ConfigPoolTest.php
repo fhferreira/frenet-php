@@ -16,30 +16,24 @@ class ConfigPoolTest extends TestCase
      */
     private $object;
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->object = $this->createObject(\Frenet\ConfigPool::class);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function credentials()
     {
         $this->assertInstanceOf(\Frenet\Config\Credentials::class, $this->object->credentials());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function service()
     {
         $this->assertInstanceOf(\Frenet\Config\Service::class, $this->object->service());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function debugger()
     {
         $this->assertInstanceOf(\Frenet\Config\Debugger::class, $this->object->debugger());

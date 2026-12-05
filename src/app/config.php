@@ -7,7 +7,7 @@ use Frenet\ObjectType\Entity;
 use Frenet\Framework;
 use Frenet\Service;
 use Frenet\Command;
-use TiagoSampaio\EventObserver;
+use Frenet\Framework\Event as EventObserver;
 
 return [
     /** Api Object */

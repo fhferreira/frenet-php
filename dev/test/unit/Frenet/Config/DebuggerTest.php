@@ -18,14 +18,12 @@ class DebuggerTest extends TestCase
      */
     private $object;
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->object = $this->createObject(\Frenet\Config\Debugger::class);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function isEnabled()
     {
         $this->assertInstanceOf(\Frenet\Config\Debugger::class, $this->object->isEnabled(true));
@@ -33,10 +31,8 @@ class DebuggerTest extends TestCase
         $this->assertInstanceOf(\Frenet\Config\Debugger::class, $this->object->isEnabled(false));
         $this->assertFalse($this->object->isEnabled());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function filenameSetterAndGetter()
     {
         $this->assertNotEmpty($this->object->getFilename());
@@ -44,10 +40,8 @@ class DebuggerTest extends TestCase
         $this->assertInstanceOf(\Frenet\Config\Debugger::class, $this->object->setFilename('sample_filename.log'));
         $this->assertEquals('sample_filename.log', $this->object->getFilename());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function filePathSetterAndGetter()
     {
         /** Invalid Path */

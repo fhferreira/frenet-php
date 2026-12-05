@@ -40,7 +40,7 @@ class Connection implements ConnectionInterface
     private $configPool;
 
     /**
-     * @var \TiagoSampaio\EventObserver\EventDispatcherInterface
+     * @var \Frenet\Framework\Event\EventDispatcherInterface
      */
     private $eventDispatcher;
 
@@ -57,7 +57,7 @@ class Connection implements ConnectionInterface
     /**
      * Connection constructor.
      *
-     * @param \TiagoSampaio\EventObserver\EventDispatcherInterface $eventDispatcher
+     * @param \Frenet\Framework\Event\EventDispatcherInterface $eventDispatcher
      * @param \Frenet\ConfigPool                                   $configPool
      * @param \Frenet\Event\Observer\ObserverFactory               $observerFactory
      * @param ClientFactory                                        $clientFactory
@@ -66,7 +66,7 @@ class Connection implements ConnectionInterface
      * @param ResultFactory                                        $resultFactory
      */
     public function __construct(
-        \TiagoSampaio\EventObserver\EventDispatcherInterface $eventDispatcher,
+        \Frenet\Framework\Event\EventDispatcherInterface $eventDispatcher,
         \Frenet\ConfigPool $configPool,
         \Frenet\Event\Observer\ObserverFactory $observerFactory,
         ClientFactory $clientFactory,

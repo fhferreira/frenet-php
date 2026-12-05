@@ -19,14 +19,12 @@ class ServiceTest extends TestCase
      */
     private $object;
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->object = $this->createObject(\Frenet\Config\Service::class);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function tokenSetterAndGetter()
     {
         $this->assertEquals('http', $this->object->getProtocol());
@@ -34,9 +32,9 @@ class ServiceTest extends TestCase
     }
 
     /**
-     * @test
      * @throws WrongDataTypeException
      */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function customProtocol()
     {
         $expectedProtocol = 'https';
@@ -52,9 +50,9 @@ class ServiceTest extends TestCase
     }
 
     /**
-     * @test
      * @throws WrongDataTypeException
      */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function customWrongProtocol()
     {
         $this->expectException(WrongDataTypeException::class);
@@ -63,9 +61,9 @@ class ServiceTest extends TestCase
     }
 
     /**
-     * @test
      * @throws WrongDataTypeException
      */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function customHostname()
     {
         $expectedHostname = 'custom.frenet.com.br';
@@ -75,9 +73,9 @@ class ServiceTest extends TestCase
     }
 
     /**
-     * @test
      * @throws WrongDataTypeException
      */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function customWrongHostname()
     {
         $this->expectException(WrongDataTypeException::class);

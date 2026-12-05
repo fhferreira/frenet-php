@@ -18,14 +18,12 @@ class CredentialsTest extends TestCase
      */
     private $object;
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->object = $this->createObject(\Frenet\Config\Credentials::class);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function tokenSetterAndGetter()
     {
         $token = 'token_test';

@@ -1,13 +1,17 @@
 # Frenet PHP SDK
 This is the official PHP SDK for Integration with Frenet API.
 
-[![Build Status](https://travis-ci.org/FrenetGatewaydeFretes/frenet-php.svg?branch=1.1-develop)](https://travis-ci.org/FrenetGatewaydeFretes/frenet-php)
+[![Tests](https://github.com/fhferreira/frenet-php/actions/workflows/tests.yml/badge.svg?branch=1.1-develop)](https://github.com/fhferreira/frenet-php/actions/workflows/tests.yml)
 [![Codacy Badge](https://api.codacy.com/project/badge/Grade/57757e8f0394478eb32772438bea5178)](https://www.codacy.com/app/tiagoosampaio/Frenet-PHP?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=tiagosampaio/Frenet-PHP&amp;utm_campaign=Badge_Grade)
 [![Codacy Badge](https://api.codacy.com/project/badge/Coverage/57757e8f0394478eb32772438bea5178)](https://www.codacy.com/app/tiagoosampaio/Frenet-PHP?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=tiagosampaio/Frenet-PHP&amp;utm_campaign=Badge_Coverage)
 
 ### About
 
 This is the official SDK (Software Development Kit) for Frenet API. This SDK is intended to help with PHP systems and Frenet API.
+
+### Requirements
+
+PHP 7 or 8; on PHP 8.4 use php-di 7 (allowed since 1.2.0) to avoid php-di 6's deprecation notices. See [CHANGELOG.md](CHANGELOG.md).
 
 ### Installation
 
@@ -31,7 +35,7 @@ To start using this SDK into your PHP system is really simple. Take a look in th
 /**
  * First we need to require the composer autoloader.
  */
-require_once './vendor/autoload';
+require_once './vendor/autoload.php';
 
 /**
  * This is your token from FRENET API.

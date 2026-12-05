@@ -15,30 +15,24 @@ class ApiTest extends TestCase
      */
     private $api;
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->api = \Frenet\ApiFactory::create('someToken', ['test' => 'Test']);
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function postcode()
     {
         $this->assertInstanceOf(\Frenet\Command\PostcodeInterface::class, $this->api->postcode());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function shipping()
     {
         $this->assertInstanceOf(\Frenet\Command\ShippingInterface::class, $this->api->shipping());
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function tracking()
     {
         $this->assertInstanceOf(\Frenet\Command\TrackingInterface::class, $this->api->tracking());

@@ -44,7 +44,7 @@ class ConnectionTest extends TestCase
      */
     private $config = [];
     
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->clientResponse = $this->createMock(\Psr\Http\Message\ResponseInterface::class);
         $this->client = $this->createMock(\GuzzleHttp\ClientInterface::class);
@@ -57,7 +57,7 @@ class ConnectionTest extends TestCase
         ]);
     }
     
-    protected function tearDown()
+    protected function tearDown(): void
     {
         $this->clientResponse = null;
         $this->client = null;
@@ -66,10 +66,8 @@ class ConnectionTest extends TestCase
         $this->data = [];
         $this->config = [];
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function requestOk()
     {
         $this->client->expects($this->once())->method('request')->willReturn($this->clientResponse);
@@ -81,14 +79,12 @@ class ConnectionTest extends TestCase
             $this->object->request(ConnectionInterface::METHOD_POST, '/test/test', $this->data, $this->config)
         );
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function requestGuzzleException()
     {
         $clientRequest = $this->createMock(\Psr\Http\Message\RequestInterface::class);
-        $exception = new \GuzzleHttp\Exception\ClientException('Test', $clientRequest);
+        $exception = new \GuzzleHttp\Exception\ClientException('Test', $clientRequest, $this->clientResponse);
         $this->client->expects($this->once())->method('request')->willThrowException($exception);
     
         $this->configJson();
@@ -98,10 +94,8 @@ class ConnectionTest extends TestCase
             $this->object->request(ConnectionInterface::METHOD_POST, '/test/test', $this->data, $this->config)
         );
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function requestNormalException()
     {
         $exception = new \Exception('Test');
@@ -114,10 +108,8 @@ class ConnectionTest extends TestCase
             $this->object->request(ConnectionInterface::METHOD_POST, '/test/test', $this->data, $this->config)
         );
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function postOk()
     {
         $this->client->expects($this->once())->method('request')->willReturn($this->clientResponse);
@@ -129,14 +121,12 @@ class ConnectionTest extends TestCase
             $this->object->post('/test/test', $this->data, $this->config)
         );
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function postGuzzleException()
     {
         $clientRequest = $this->createMock(\Psr\Http\Message\RequestInterface::class);
-        $exception = new \GuzzleHttp\Exception\ClientException('Test', $clientRequest);
+        $exception = new \GuzzleHttp\Exception\ClientException('Test', $clientRequest, $this->clientResponse);
         $this->client->expects($this->once())->method('request')->willThrowException($exception);
     
         $this->configJson();
@@ -146,10 +136,8 @@ class ConnectionTest extends TestCase
             $this->object->post('/test/test', $this->data, $this->config)
         );
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function postNormalException()
     {
         $exception = new \Exception('Test');
@@ -162,10 +150,8 @@ class ConnectionTest extends TestCase
             $this->object->post('/test/test', $this->data, $this->config)
         );
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getOk()
     {
         $this->client->expects($this->once())->method('request')->willReturn($this->clientResponse);
@@ -177,14 +163,12 @@ class ConnectionTest extends TestCase
             $this->object->get('/test/test', $this->data, $this->config)
         );
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getGuzzleException()
     {
         $clientRequest = $this->createMock(\Psr\Http\Message\RequestInterface::class);
-        $exception = new \GuzzleHttp\Exception\ClientException('Test', $clientRequest);
+        $exception = new \GuzzleHttp\Exception\ClientException('Test', $clientRequest, $this->clientResponse);
         $this->client->expects($this->once())->method('request')->willThrowException($exception);
     
         $this->configJson();
@@ -194,10 +178,8 @@ class ConnectionTest extends TestCase
             $this->object->get('/test/test', $this->data, $this->config)
         );
     }
-    
-    /**
-     * @test
-     */
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function getNormalException()
     {
         $exception = new \Exception('Test');

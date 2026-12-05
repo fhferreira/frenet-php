@@ -4,8 +4,8 @@ declare(strict_types = 1);
 
 namespace Frenet\Event\Observer;
 
-use TiagoSampaio\EventObserver\EventInterface;
-use TiagoSampaio\EventObserver\Observer\ObserverAbstract;
+use Frenet\Framework\Event\EventInterface;
+use Frenet\Framework\Event\Observer\ObserverAbstract;
 
 /**
  * Class LogRequestResult
